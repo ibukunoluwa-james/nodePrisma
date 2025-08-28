@@ -1,0 +1,12 @@
+<h1>File Details</h1>
+
+<p><strong>Name:</strong> <%= file.originalName %></p>
+<p><strong>Folder:</strong> <%= file.folder ? file.folder.name : "No Folder" %></p>
+<p><strong>Uploaded At:</strong> <%= file.uploadedAt.toDateString() %></p>
+<p><strong>Size:</strong> <%= size %> KB</p>
+
+<a href="/files/<%= file.id %>/download">
+  <button>Download</button>
+</a>
+
+<a href="/folders">Back to Folders</a>

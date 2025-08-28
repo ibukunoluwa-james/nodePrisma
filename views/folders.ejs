@@ -1,0 +1,45 @@
+<h1>Your Folders</h1>
+
+<form action="/folders" method="POST">
+  <input type="text" name="name" placeholder="New Folder Name" required />
+  <button type="submit">Create Folder</button>
+</form>
+
+<ul>
+  <% folders.forEach(folder=> { %>
+    <li>
+      <h3>
+        <%= folder.name %>
+      </h3>
+
+      <!-- Edit form -->
+      <form action="/folders/<%= folder.id %>/edit" method="POST">
+        <input type="text" name="name" value="<%= folder.name %>" />
+        <button type="submit">Rename</button>
+      </form>
+
+      <!-- Delete form -->
+      <form action="/folders/<%= folder.id %>/delete" method="POST">
+        <button type="submit">Delete</button>
+      </form>
+
+      <!-- Upload form -->
+      <form action="/folders/<%= folder.id %>/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required />
+        <button type="submit">Upload</button>
+      </form>
+
+      <!-- List files -->
+      <ul>
+        <% folder.files.forEach(file=> { %>
+          <li>
+            <a href="/files/<%= file.id %>">
+              <%= file.originalName %>
+            </a>
+            (uploaded: <%= file.uploadedAt.toDateString() %>)
+          </li>
+          <% }) %>
+      </ul>
+    </li>
+    <% }) %>
+</ul>
